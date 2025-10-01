@@ -1,24 +1,22 @@
-version: '3.9'
-
 services:
   frontend:
-    image: node:20-alpine
-    container_name: frontend-next
+    build:
+      context: .
+      dockerfile: Dockerfile
     working_dir: /app
-    command: npm run dev
-    environment:
-      NODE_ENV: development
-      NEXT_PUBLIC_API_BASE_URL: http://backend-django-1:8000
     volumes:
-      - ./:/app
-      - frontend_node_modules:/app/node_modules
+      - ./:/app                # kod s hosta
+      - node_modules:/app/node_modules  # odvojeni volume za node_modules
     ports:
       - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
     networks:
       - dell_network
 
 volumes:
-  frontend_node_modules:
+  node_modules:
 
 networks:
   dell_network:
